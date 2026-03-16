@@ -1,0 +1,99 @@
+Homey dashboard 
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>F1 Dashboard</title>
+
+<style>
+
+body{
+background:#0b0b0b;
+color:white;
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+padding:20px;
+}
+
+.container{
+border-radius:20px;
+background:#111;
+padding:25px;
+box-shadow:0 0 20px rgba(225,6,0,0.4);
+}
+
+.title{
+font-size:28px;
+font-weight:bold;
+color:#e10600;
+margin-bottom:10px;
+}
+
+.race{
+font-size:22px;
+margin-top:10px;
+}
+
+.countdown{
+font-size:40px;
+margin-top:15px;
+font-weight:bold;
+}
+
+.info{
+margin-top:20px;
+font-size:18px;
+color:#ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">🏁 F1 RACE CONTROL</div>
+
+<div class="race" id="raceName">Loading race...</div>
+
+<div class="countdown" id="countdown">--:--:--</div>
+
+<div class="info" id="raceInfo"></div>
+
+</div>
+
+<script>
+
+const raceName = "Monaco Grand Prix";
+const circuit = "Circuit de Monaco";
+const raceDate = new Date("May 25, 2026 15:00:00").getTime();
+
+document.getElementById("raceName").innerHTML = raceName;
+
+document.getElementById("raceInfo").innerHTML =
+"📍 " + circuit + "<br>🗓️ " + new Date(raceDate).toLocaleString();
+
+function updateCountdown(){
+
+const now = new Date().getTime();
+const distance = raceDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+
+}
+
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>
